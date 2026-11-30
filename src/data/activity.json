@@ -7,12 +7,12 @@
     "verified": true,
     "accountSummary": {
       "lifetimeTokens": 224419236872,
-      "currentStreakDays": 126,
+      "currentStreakDays": null,
       "longestStreakDays": 126,
       "activeDays": 374,
-      "streakAsOf": "2026-11-29"
+      "streakAsOf": "2026-11-30"
     },
-    "updatedAt": "2026-11-29T20:27:36.870Z",
+    "updatedAt": "2026-11-30T08:08:59.842Z",
     "coverage": {
       "start": "2025-09-05",
       "end": "2026-11-28",
