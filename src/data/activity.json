@@ -6,16 +6,16 @@
     "timezone": "UTC",
     "verified": true,
     "accountSummary": {
-      "lifetimeTokens": 224419236872,
-      "currentStreakDays": null,
-      "longestStreakDays": 126,
-      "activeDays": 374,
-      "streakAsOf": "2026-11-30"
+      "lifetimeTokens": 224527529824,
+      "currentStreakDays": 128,
+      "longestStreakDays": 128,
+      "activeDays": 376,
+      "streakAsOf": "2026-12-01"
     },
-    "updatedAt": "2026-11-30T08:08:59.842Z",
+    "updatedAt": "2026-12-01T01:54:25.602Z",
     "coverage": {
       "start": "2025-09-05",
-      "end": "2026-11-28",
+      "end": "2026-11-30",
       "complete": false
     }
   },
@@ -3464,6 +3464,22 @@
     {
       "date": "2026-11-28",
       "count": 15250249,
+      "providers": [
+        "Codex · 1 of 2 accounts reported (partial)"
+      ],
+      "partial": true
+    },
+    {
+      "date": "2026-11-29",
+      "count": 99889763,
+      "providers": [
+        "Codex · 1 of 2 accounts reported (partial)"
+      ],
+      "partial": true
+    },
+    {
+      "date": "2026-11-30",
+      "count": 8403189,
       "providers": [
         "Codex · 1 of 2 accounts reported (partial)"
       ],
