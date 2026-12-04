@@ -13,7 +13,7 @@ export const site = {
   location: "Michigan, United States",
   contact: { email: "vishvendrabhoomidi@gmail.com", linkedin: "https://www.linkedin.com/in/vishvendra-reddy-bhoomidi/", github: "https://github.com/Vishvendra07", instagram: "https://www.instagram.com/vishvendrabhoomidi/", x: "https://x.com/VishvendraReddy" },
   venture: { name: "Kaarya AI", url: "https://kaaryaai.com" },
-  resume: "/media/vishvendra-bhoomidi-backend-resume.pdf",
+  resume: "/media/vishvendra-bhoomidi-backend-resume.pdf?v=a851bf47a597",
   milestones: [
     { date:"Sep 2021 — Feb 2022", title:"Surge Business Development", role:"Team Manager · Business and Technology Intern", kind:"Experience", description:"Cross-functional delivery for a TensorFlow recommendation-engine project." },
     { date:"May 2023 — Dec 2024", title:"V&U Intellect Consultants", role:"Director", kind:"Experience", description:"Consultancy operations, AWS-hosted AI services, and TensorFlow inference profiling." },
