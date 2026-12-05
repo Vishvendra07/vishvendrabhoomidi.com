@@ -11,7 +11,7 @@ jobs:
   refresh:
     if: github.repository == 'Vishvendra07/vishvendrabhoomidi.com' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: write
       id-token: write
