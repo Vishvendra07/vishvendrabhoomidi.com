@@ -1,0 +1,50 @@
+---
+slug: "deploybridge"
+title: "DeployBridge"
+subtitle: "Make the next implementation repeatable."
+description: "One deployment engine for previews, approved mappings, replay-safe writes, reconciliation, and ownership-aware rollback."
+draft: false
+role: "Independent engineering"
+status: "Released"
+category: "Forward deployed engineering"
+context: "Reproducible engineering project"
+period: "December 2026"
+order: 4
+collection: "flagship"
+technologies: ["Python", "FastAPI", "Temporal", "PostgreSQL", "React", "OAuth"]
+repository: "https://github.com/Vishvendra07/deploybridge"
+evidence: "https://github.com/Vishvendra07/deploybridge/blob/v0.1.7/docs/evidence/deploybridge-live-fhir-smoke.json"
+proof: "Three scenarios · all seven writes reconciled"
+---
+
+## Problem
+
+Customer deployments often differ at the source schema and business rules while sharing the same need for preview, approval, application, and a handover.
+
+## Architecture
+
+Versioned configuration describes each implementation. FastAPI and React expose preview and operator decisions. Temporal schedules durable work, PostgreSQL stores the journal, and connectors provide source and target boundaries.
+
+## Engineering decisions
+
+Mappings are validated before writing. Operator decisions carry the applicable deployment revision, and rollback checks ownership before undoing earlier writes. AI can suggest a mapping while deterministic validation controls execution.
+
+## Alternatives
+
+Three customer-specific scripts would be faster for the first rollout. The shared engine moves variability into customer configuration and makes the recovery and handover process reusable.
+
+## Failure modes
+
+A worker interruption leaves a durable queued workflow. Duplicate requests resolve to existing effects, and reconciliation compares recorded state to target state before rollback.
+
+## Evidence
+
+Healthcare, logistics, and sales scenarios applied and reconciled 2, 3, and 2 writes respectively. Replay added zero writes and rollback restored the expected target state. The local stack additionally exercised HAPI FHIR and Gitea OAuth.
+
+## Limitations
+
+Customer records are synthetic. The evidence covers bounded scenarios and local connector deployments, with a separate public read connector and local credential flow.
+
+## Source code
+
+[Read the setup instructions](https://github.com/Vishvendra07/deploybridge/blob/v0.1.7/README.md), inspect the [release notes](https://github.com/Vishvendra07/deploybridge/releases/tag/v0.1.7), or [download the source](https://github.com/Vishvendra07/deploybridge/archive/refs/tags/v0.1.7.zip).

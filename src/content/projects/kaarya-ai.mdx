@@ -19,7 +19,17 @@ technologies: [Python, FastAPI, React, TypeScript, PostgreSQL, Redis, AI agents]
 
 Service businesses do not stop at answering a question. They qualify a lead, arrange a consultation, collect documents, coordinate a team, and follow up. Each step needs the context from the conversation before it.
 
-I founded Kaarya AI in August 2025 and lead its engineering. My work spans customer discovery, solution design, implementation, integrations, onboarding, and troubleshooting. The product connects messaging and voice experiences to the operational work behind them.
+I founded Kaarya AI in August 2025 and lead its engineering. I translate customer workflows into configurations, connect the provider systems, deploy the changes, and troubleshoot the handoff with the people doing the work. Study-abroad teams and real-estate operators use different workflows on shared execution infrastructure.
+
+## What the production system handled
+
+| Measurement | Observed count | Scope |
+| --- | ---: | --- |
+| API-facing requests | **78,873** | November 2026 daily request sums from the production API load balancer. Includes automated traffic. |
+| Completed voice calls | **590** | November 2026 call-session creation cohort. Completed Bolna calls with positive duration. |
+| Indexed knowledge chunks | **15,034** | Production knowledge storage snapshot reviewed December 3, 2026. Counts indexed chunks, independent of retrieval and answer quality. |
+
+These figures describe three different measurement boundaries. Together they show what the platform was operating, from API intake through calls and tenant knowledge.
 
 ## A product people can work in
 
@@ -37,19 +47,19 @@ Retryable work moves off the API request path. Calendar workers claim persisted 
 
 Tenant and current-membership context are applied to PostgreSQL transactions, alongside row-level security and role-based permissions. Redis-backed session handling includes atomic refresh-token rotation, replay detection, and family revocation.
 
-Integration services connect WhatsApp, Plivo, Google Calendar, Shopify Admin GraphQL, and payments. OAuth, signed webhooks, event deduplication, and recovery states are part of the handoff between a provider event and an application action.
+Production integrations include Meta WhatsApp, Google Calendar, voice providers, Resend, and Razorpay. OAuth, signed webhooks, and deduplication connect provider events to application actions. When a provider response is ambiguous, recovery checks the recorded operation before retrying so a lost acknowledgement does not automatically cause a second dial or write.
 
 ## AI with context and tools
 
-Stateful agents combine tenant-scoped knowledge retrieval with structured tool calls. The retrieval pipeline covers document ingestion, embeddings, and pgvector search. MCP adapters add discovery, schema checks, and access to permitted application tools.
+Stateful agents combine hybrid lexical and pgvector retrieval with structured tool calls. Documents and sites move through ingestion and indexing with tenant scope, source provenance, and freshness checks. The inference gateway applies capability-aware routing, provider fallbacks, tenant budgets, and a shared deadline. For business actions, the application checks authorization and waits for persisted execution evidence before an agent confirms completion.
 
-Voice work includes Pipecat/Plivo pipelines, Deepgram/Sarvam speech recognition, Sarvam speech synthesis, and WebSocket transport. The language handling spans English, Hindi, Telugu, and mixed-language turns. That implementation scope is separate from a claim of measured acoustic accuracy or universal call success.
+The November production voice pipeline used Bolna and Plivo with Sarvam and Google Gemini in the provider stack. Configured voice workflows supported English, Hindi, and Telugu. Admission, provider acceptance, callbacks, terminal reconciliation, and usage settlement have separate states. Post-call processing can turn structured outcomes into CRM updates, appointments, or staff follow-up.
 
 ## Debugging the actual handoff
 
 One post-call extraction issue lost degree details. The corrected handling preserved relevant facts while rejecting negated, uncertain, or stale evidence. A retained October 18, 2026 record reports **38 offline regression tests** for that work.
 
-A separate October 18 diagnostic examined a **19-turn single real call**, separating recognition, inference, synthesis, and playback. Model response was the dominant observed delay in that sample. Different stages had different sample counts, so the analysis does not establish a population P95, a general speedup, or a platform-wide latency guarantee.
+A separate October 18 diagnostic examined a **19-turn real call** from the earlier Pipecat-era pipeline. It separated recognition, inference, synthesis, and playback. Model response dominated that sample, and the stage counts differed. The subsequent Bolna cohort above has its own measurement boundary.
 
 <Callout title="Evidence with a scope">The test count is a historical offline regression result. The latency work is a single-call diagnostic. Neither is a new test run, a production success rate, or a claim that every voice acceptance gate is complete.</Callout>
 

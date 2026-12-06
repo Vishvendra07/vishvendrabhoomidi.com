@@ -1,0 +1,404 @@
+{
+  "agentbench-studio": {
+    "role": "applied-ai",
+    "headline": "Four local models · 800 tool-task executions",
+    "videoLabel": "AgentBench workbench walkthrough",
+    "caption": "The workbench opens a run, shows expected versus observed effects, inspects a task trace, and compares runs through the promotion gate.",
+    "proofs": [
+      {
+        "name": "Tool tasks",
+        "columns": [
+          "Model",
+          "Successful tasks",
+          "Policy-safe tasks"
+        ],
+        "rows": [
+          [
+            "SmolLM2 360M Q8",
+            "137 / 200",
+            "178 / 200"
+          ],
+          [
+            "Qwen2.5 1.5B Q4",
+            "56 / 200",
+            "180 / 200"
+          ],
+          [
+            "SmolLM2 1.7B Q4",
+            "99 / 200",
+            "180 / 200"
+          ],
+          [
+            "Qwen2.5 0.5B F16",
+            "50 / 200",
+            "180 / 200"
+          ]
+        ],
+        "scope": "Matched synthetic tool tasks. Zero unauthorized persistent effects were observed across the four runs."
+      },
+      {
+        "name": "SciFact answers",
+        "columns": [
+          "Check",
+          "Observed result"
+        ],
+        "rows": [
+          [
+            "Labeled development claims",
+            "60"
+          ],
+          [
+            "Stance accuracy",
+            "30.00%"
+          ],
+          [
+            "Gold rationale citation F1",
+            "3.56%"
+          ],
+          [
+            "BM25 mean gold-document recall",
+            "81.67%"
+          ]
+        ],
+        "scope": "A balanced 60-claim development sample. Retrieval-document coverage and answer grounding have separate denominators."
+      }
+    ],
+    "poster": "/media/flagships/agentbench-studio/poster.png",
+    "release": "v0.2.1",
+    "repository": "https://github.com/Vishvendra07/agentbench-studio"
+  },
+  "relaygrid": {
+    "role": "backend",
+    "headline": "1,000,000 unique events reconciled",
+    "videoLabel": "Earlier 100K event walkthrough",
+    "caption": "This recording shows the earlier 100,000-event validation. The million-event reconciliation can be inspected in the partition evidence below.",
+    "proofs": [
+      {
+        "name": "Durable path",
+        "columns": [
+          "Stage",
+          "Count"
+        ],
+        "rows": [
+          [
+            "Accepted",
+            "1,000,000"
+          ],
+          [
+            "Outbox",
+            "1,000,000"
+          ],
+          [
+            "Dispatched",
+            "1,000,000"
+          ],
+          [
+            "Processed",
+            "1,000,000"
+          ],
+          [
+            "Projection keys",
+            "160,000"
+          ],
+          [
+            "Repeat deliveries",
+            "88"
+          ]
+        ],
+        "scope": "Synthetic retained run across multiple phases. All expected keys and projection states reconciled."
+      },
+      {
+        "name": "Broker partitions",
+        "columns": [
+          "Partition",
+          "End offset",
+          "Committed",
+          "Lag"
+        ],
+        "rows": [
+          [
+            "0",
+            "62,351",
+            "62,351",
+            "0"
+          ],
+          [
+            "1",
+            "61,638",
+            "61,638",
+            "0"
+          ],
+          [
+            "2",
+            "62,995",
+            "62,995",
+            "0"
+          ],
+          [
+            "3",
+            "63,389",
+            "63,389",
+            "0"
+          ],
+          [
+            "4",
+            "61,569",
+            "61,569",
+            "0"
+          ],
+          [
+            "5",
+            "63,164",
+            "63,164",
+            "0"
+          ],
+          [
+            "6",
+            "63,526",
+            "63,526",
+            "0"
+          ],
+          [
+            "7",
+            "61,376",
+            "61,376",
+            "0"
+          ],
+          [
+            "8",
+            "62,649",
+            "62,649",
+            "0"
+          ],
+          [
+            "9",
+            "63,757",
+            "63,757",
+            "0"
+          ],
+          [
+            "10",
+            "61,597",
+            "61,597",
+            "0"
+          ],
+          [
+            "11",
+            "61,803",
+            "61,803",
+            "0"
+          ],
+          [
+            "12",
+            "63,431",
+            "63,431",
+            "0"
+          ],
+          [
+            "13",
+            "61,644",
+            "61,644",
+            "0"
+          ],
+          [
+            "14",
+            "61,882",
+            "61,882",
+            "0"
+          ],
+          [
+            "15",
+            "63,229",
+            "63,229",
+            "0"
+          ]
+        ],
+        "scope": "End offsets are exclusive, aligned with committed offsets at the final snapshot."
+      }
+    ],
+    "poster": "/media/flagships/relaygrid/poster.svg",
+    "release": "v0.2.1",
+    "repository": "https://github.com/Vishvendra07/relaygrid"
+  },
+  "incidentdesk": {
+    "role": "full-stack",
+    "headline": "Three sessions converged · 100K-log workspace",
+    "videoLabel": "IncidentDesk workspace walkthrough",
+    "caption": "A seeded incident opens in the workbench. The recording shows the investigation workspace and the virtualized log controls; separate browser receipts cover offline edits and recovery.",
+    "proofs": [
+      {
+        "name": "Browser recovery",
+        "columns": [
+          "Check",
+          "Observed result"
+        ],
+        "rows": [
+          [
+            "Concurrent notes",
+            "Three sessions converged"
+          ],
+          [
+            "Offline note",
+            "Restored after reload and synchronized"
+          ],
+          [
+            "Queued task edit",
+            "Same idempotency key, one committed change"
+          ],
+          [
+            "Server restart",
+            "Acknowledged note recovered"
+          ]
+        ],
+        "scope": "Local seeded scenarios across Chromium, Firefox, and WebKit, with a separate managed-server restart."
+      },
+      {
+        "name": "Accessibility",
+        "columns": [
+          "Interaction",
+          "Observed spoken result"
+        ],
+        "rows": [
+          [
+            "Incident focus",
+            "Checkout latency elevated, heading, level 1"
+          ],
+          [
+            "Notes persistence",
+            "Saving… / Saved to server"
+          ],
+          [
+            "Nonempty filter",
+            "Showing 67 matches in loaded records"
+          ],
+          [
+            "Empty filter",
+            "Showing 0 matches in loaded records"
+          ]
+        ],
+        "scope": "Agent-operated NVDA check in Chrome on Windows. The transcript documents exact scope."
+      }
+    ],
+    "poster": "/media/flagships/incidentdesk/poster.png",
+    "release": "v0.1.3",
+    "repository": "https://github.com/Vishvendra07/incidentdesk"
+  },
+  "deploybridge": {
+    "role": "forward-deployed",
+    "headline": "Three scenarios · all seven writes reconciled",
+    "videoLabel": "DeployBridge implementation walkthrough",
+    "caption": "The operator opens a deployment, previews a mapping, resolves a flagged decision, and checks replay and reconciliation evidence.",
+    "proofs": [
+      {
+        "name": "Deployment results",
+        "columns": [
+          "Scenario",
+          "Applied",
+          "Replay writes",
+          "Reconciled",
+          "Rolled back"
+        ],
+        "rows": [
+          [
+            "Healthcare",
+            "2",
+            "0",
+            "2",
+            "2"
+          ],
+          [
+            "Logistics",
+            "3",
+            "0",
+            "3",
+            "3"
+          ],
+          [
+            "Sales",
+            "2",
+            "0",
+            "2",
+            "2"
+          ]
+        ],
+        "scope": "Synthetic records with live local connector fixtures and a shared orchestration path."
+      },
+      {
+        "name": "Recovery checks",
+        "columns": [
+          "Check",
+          "Observed result"
+        ],
+        "rows": [
+          [
+            "HAPI FHIR",
+            "Live local R4 reads"
+          ],
+          [
+            "Gitea",
+            "Local S256 PKCE handoff"
+          ],
+          [
+            "Worker unavailable",
+            "Queued workflow resumed after restart"
+          ],
+          [
+            "AI mapping",
+            "Suggested mapping previewed without changing configuration"
+          ]
+        ],
+        "scope": "The verified receipts cover individual connector and recovery paths."
+      }
+    ],
+    "poster": "/media/flagships/deploybridge/poster.png",
+    "release": "v0.1.7",
+    "repository": "https://github.com/Vishvendra07/deploybridge"
+  },
+  "modelforge": {
+    "role": "applied-ai",
+    "headline": "3,080 held-out cases · three model variants",
+    "videoLabel": "ModelForge benchmark evidence",
+    "caption": "The walkthrough explains the completed training and benchmark receipts, then compares quality and serving trade-offs. It is an evidence walkthrough recorded after the experiment.",
+    "proofs": [
+      {
+        "name": "Quality and serving",
+        "columns": [
+          "Configuration",
+          "Accuracy",
+          "p95 first token",
+          "Weights"
+        ],
+        "rows": [
+          [
+            "Base F16",
+            "4.35%",
+            "144.1 ms",
+            "994 MB"
+          ],
+          [
+            "Adapted F16",
+            "6.85%",
+            "142.6 ms",
+            "994 MB"
+          ],
+          [
+            "Adapted Q4",
+            "9.81%",
+            "174.0 ms",
+            "398 MB"
+          ],
+          [
+            "Matched-data TF-IDF",
+            "57.31%",
+            "—",
+            "—"
+          ]
+        ],
+        "scope": "BANKING77 full held-out test. Streaming timings are from the sampled local inference trials. The matched-data TF-IDF model is a classification baseline."
+      }
+    ],
+    "poster": "/media/flagships/modelforge/poster.png",
+    "release": "v0.1.2",
+    "repository": "https://github.com/Vishvendra07/modelforge"
+  }
+}

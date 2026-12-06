@@ -1,0 +1,50 @@
+---
+slug: "incidentdesk"
+title: "IncidentDesk"
+subtitle: "Keep the investigation in sync."
+description: "An incident workbench with collaborative notes, durable offline changes, accessible status updates, and a virtualized log explorer."
+draft: false
+role: "Independent engineering"
+status: "Released"
+category: "Full-stack engineering"
+context: "Reproducible engineering project"
+period: "December 2026"
+order: 3
+collection: "flagship"
+technologies: ["Next.js", "TypeScript", "Yjs", "Hocuspocus", "PostgreSQL", "Playwright"]
+repository: "https://github.com/Vishvendra07/incidentdesk"
+evidence: "https://github.com/Vishvendra07/incidentdesk/blob/v0.1.3/docs/evidence/manual-screen-reader.md"
+proof: "Three sessions converged · 100K-log workspace"
+---
+
+## Problem
+
+Incident notes and task assignments must survive intermittent connectivity. Responders also need a log explorer that stays usable with a substantial dataset.
+
+## Architecture
+
+Next.js renders the workspace. A Yjs document synchronizes through Hocuspocus, and IndexedDB keeps note changes available during disconnects. Fastify and PostgreSQL enforce tenant membership and persist acknowledged writes.
+
+## Engineering decisions
+
+Collaborative notes use a CRDT. Structured tasks use revision checks and actor-scoped durable write queues, which surface conflicting updates without turning every field into a CRDT.
+
+## Alternatives
+
+Polling and replacing an entire note would simplify the API but lose concurrent intent. A plain table would make a 100,000-row investigation expensive to render. The log explorer mounts only the viewport window.
+
+## Failure modes
+
+A pending edit survives a reload. Retry uses the same operation key and expected revision. The browser distinguishes a local edit from server acknowledgement and announces relevant save and filter status.
+
+## Evidence
+
+Three sessions converged in the browser suite. A Chromium probe reached logical row 50,000 in a 100,000-row synthetic dataset and mounted 34 rows. NVDA confirmed the heading, note save announcements, and zero and nonzero filter results in Chrome.
+
+## Limitations
+
+The log workload is synthetic. The NVDA check is scoped to one Windows and Chrome setup and selected interactions. The host-process restart was a separate acceptance test.
+
+## Source code
+
+[Read the setup instructions](https://github.com/Vishvendra07/incidentdesk/blob/v0.1.3/README.md), inspect the [release notes](https://github.com/Vishvendra07/incidentdesk/releases/tag/v0.1.3), or [download the source](https://github.com/Vishvendra07/incidentdesk/archive/refs/tags/v0.1.3.zip).

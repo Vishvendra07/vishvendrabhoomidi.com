@@ -1,0 +1,50 @@
+---
+slug: "relaygrid"
+title: "RelayGrid"
+subtitle: "Deliver again. Apply the effect once."
+description: "A tenant-scoped event ingestion system with an outbox, broker offsets, distributed consumers, and independently reconciled effects."
+draft: false
+role: "Independent engineering"
+status: "Released"
+category: "Backend systems"
+context: "Reproducible engineering project"
+period: "December 2026"
+order: 2
+collection: "flagship"
+technologies: ["Go", "PostgreSQL", "Redpanda", "Kubernetes", "OpenTelemetry"]
+repository: "https://github.com/Vishvendra07/relaygrid"
+evidence: "https://github.com/Vishvendra07/relaygrid/blob/v0.2.1/docs/evidence/relaygrid-1m-proof.json"
+proof: "1,000,000 unique events reconciled"
+---
+
+## Problem
+
+Webhook retries and worker interruption are routine. RelayGrid keeps a stable event identity from acceptance through dispatch and processing so failures can be reconciled.
+
+## Architecture
+
+A Go ingress writes the event and outbox row together in PostgreSQL. Redpanda partitions by tenant and entity. Consumers commit delivery and guarded projection changes before advancing Kafka offsets.
+
+## Engineering decisions
+
+One logical effect can have multiple delivery records. The consumer retries failed persistence on the same message. In the final load run the HTTP generator reused connections and retried only database-confirmed missing keys after a transport failure.
+
+## Alternatives
+
+Polling simplified the retained local run. A separate Debezium WAL exercise verified restart and catch-up for the CDC path. Each run uses one publisher strategy for its stream.
+
+## Failure modes
+
+Tests stopped a consumer after its effect commit and interrupted PostgreSQL before acceptance. A follow-up injected a write failure before acknowledgement and checked delivery order after recovery.
+
+## Evidence
+
+The phased local load retained and reconciled 1,000,000 unique events across 16 tenants and partitions. The final snapshot showed zero lag, 160,000 current projection keys, and 88 repeated deliveries without extra effects. An independent query checked each partition end.
+
+## Limitations
+
+Load phases used different configurations, so the run does not establish a single steady-state throughput. The live single-node kind exercise used temporary stores and was separate from the million-event run.
+
+## Source code
+
+[Read the setup instructions](https://github.com/Vishvendra07/relaygrid/blob/v0.2.1/README.md), inspect the [release notes](https://github.com/Vishvendra07/relaygrid/releases/tag/v0.2.1), or [download the source](https://github.com/Vishvendra07/relaygrid/archive/refs/tags/v0.2.1.zip).

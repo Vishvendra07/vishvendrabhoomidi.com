@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#181a21"/>
+  <rect x="45" y="45" width="870" height="450" rx="18" fill="#111217" stroke="#2c2e38"/>
+  <text x="86" y="132" fill="#f5f4f7" font-family="system-ui,sans-serif" font-size="47" font-weight="600">RelayGrid</text>
+  <text x="88" y="177" fill="#a5a5b4" font-family="system-ui,sans-serif" font-size="23">Earlier 100,000-event walkthrough</text>
+  <path d="M247 307H369 M564 307H686" stroke="#aaa1f2" stroke-width="3" fill="none"/>
+  <path d="M356 298l13 9-13 9 M673 298l13 9-13 9" stroke="#aaa1f2" stroke-width="3" fill="none"/>
+  <g fill="#1d1f27" stroke="#2c2e38">
+    <rect x="88" y="270" width="159" height="74" rx="10"/>
+    <rect x="369" y="270" width="195" height="74" rx="10"/>
+    <rect x="686" y="270" width="183" height="74" rx="10"/>
+  </g>
+  <g fill="#f5f4f7" font-size="21" font-family="system-ui,sans-serif" text-anchor="middle">
+    <text x="167" y="314">Ingest</text>
+    <text x="466" y="314">Publish</text>
+    <text x="777" y="314">Reconcile</text>
+  </g>
+  <text x="88" y="434" fill="#aaa1f2" font-family="system-ui,sans-serif" font-size="20">Postgres outbox → Kafka-compatible stream → guarded effect</text>
+</svg>

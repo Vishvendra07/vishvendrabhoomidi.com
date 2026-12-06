@@ -1,3 +1,4 @@
+import {FlagshipDiagram,isFlagship} from "./flagship-diagram";
 import Link from 'next/link';
 import {KaaryaSystem} from './kaarya-system';
 import {BrandIcon} from './brand-icon';
@@ -8,6 +9,7 @@ import {EngineeringArt,hasEngineeringArt} from './engineering-art';
 export function KaaryaArt(){return <div className="venture-art kaarya-art"><div className="venture-art-header mono"><span>KAARYA AI</span><span>INTELLIGENCE → EXECUTION</span></div><KaaryaSystem/><div className="venture-art-caption mono"><span>ONE CONTEXT. CONNECTED ACTIONS.</span><span>FOUNDER VENTURE</span></div></div>;}
 export function ProjectArt({slug}:{slug:string}){
  if(slug==='kaarya-ai')return <KaaryaArt/>;
+ if(isFlagship(slug))return <FlagshipDiagram slug={slug}/>;
  if(hasEngineeringArt(slug))return <EngineeringArt slug={slug}/>;
  if(slug==='email-classifier'||slug==='bayesian-inference')return <ReasoningArt email={slug==='email-classifier'}/>;
  if(slug==='nutrilens-ai')return <div className="project-illustration nutrition-art" aria-label="Conceptual illustration of OCR extraction and classification"><div className="project-art-label mono">IMAGE → TEXT → EXPLANATION</div><div className="nutrition-sheet"><div className="nutrition-heading">Nutrition<br/><strong>Facts.</strong></div><div className="nutrition-rule"/>{['Energy','Protein','Carbohydrates','Fat'].map((text,i)=><div className="nutrition-line" key={text}><span>{text}</span><i style={{width:`${70-i*11}%`}}/></div>)}<span className="scan-line"/></div><div className="ocr-cursor cursor-tl"/><div className="ocr-cursor cursor-br"/><span className="model-chip"><BrandIcon name="pytorch"/>Rule-augmented MLP</span><div className="project-art-bottom mono">OCR & CLASSIFICATION / PROTOTYPE</div></div>;

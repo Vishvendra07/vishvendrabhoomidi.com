@@ -1,4 +1,55 @@
 @import "tailwindcss" source("../");
+
+/* Flagship architecture and evidence use the site's existing theme tokens. */
+.flagship-shelf { display:grid; gap:0; border-top:1px solid var(--line); }
+.flagship-shelf-item { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:clamp(1.25rem,5vw,4.5rem); align-items:center; padding:clamp(1rem,2.8vw,2rem) 0; border-bottom:1px solid var(--line); }
+.flagship-shelf-item:nth-child(even) .flagship-diagram { grid-column:2; grid-row:1; }
+.flagship-shelf-item:nth-child(even) .flagship-shelf-copy { grid-column:1; grid-row:1; }
+.flagship-shelf-copy { min-width:0; }
+.flagship-shelf-copy h3 { font-size:clamp(1.45rem,3vw,2.5rem); line-height:1.12; margin:.35rem 0 .55rem; }
+.flagship-shelf-copy h3 a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.16em; }
+.flagship-shelf-copy h3 a:hover { text-decoration-color:var(--accent); }
+.flagship-shelf-copy p { color:var(--muted); margin:.4rem 0; max-width:52ch; }
+.flagship-shelf-copy .flagship-category,.flagship-shelf-copy .flagship-shelf-proof { color:var(--accent); }
+.flagship-shelf-copy .flagship-category { font-size:.8rem; }
+.flagship-role-nav { display:flex; gap:.45rem 1.2rem; flex-wrap:wrap; padding:.5rem 0 1.3rem; }
+.flagship-role-nav a { color:var(--muted); min-height:2.75rem; display:inline-flex; align-items:center; border-bottom:1px solid transparent; }
+.flagship-role-nav a[aria-current],.flagship-role-nav a:hover { color:var(--ink); border-color:var(--accent); }
+.project-illustration.flagship-diagram { display:grid; place-items:center; width:100%; min-width:0; min-height:0; aspect-ratio:2.18; padding:.75rem; overflow:hidden; color:var(--ink); background:var(--surface); }
+.flagship-diagram svg { width:100%; height:auto; display:block; }
+.project-hero:has(.flagship-diagram) > * { min-width:0; }
+.project-hero .project-illustration.flagship-diagram { min-height:0; }
+.project-hero:has(.flagship-diagram) .project-meta dd { overflow-wrap:anywhere; }
+.flagship-wire,.flagship-signal { stroke-width:1.3; fill:none; }
+.flagship-wire { stroke:var(--muted); opacity:.48; }
+.flagship-signal { stroke:var(--accent); stroke-width:2.1; stroke-dasharray:13 87; stroke-dashoffset:20; animation:flagship-flow 4.8s linear infinite; }
+.flagship-signal-1 { animation-delay:-1.25s; }.flagship-signal-2 { animation-delay:-2.5s; }
+.flagship-node rect { fill:var(--bg); stroke:var(--line); stroke-width:1; }
+.flagship-node-active rect { fill:var(--accent-soft); stroke:var(--accent); }
+.flagship-node text { fill:currentColor; font-size:11px; font-weight:550; }
+@keyframes flagship-flow { to { stroke-dashoffset:-80; } }
+:root[data-page-hidden=true] .flagship-signal { animation-play-state:paused; }
+.flagship-evidence { margin:clamp(1.75rem,5vw,4rem) 0; border-block:1px solid var(--line); padding-block:1.35rem 1.6rem; }
+.flagship-evidence h2 { margin-bottom:1rem; }
+.flagship-evidence-grid { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:clamp(1.2rem,3vw,2rem); align-items:start; }
+.flagship-recording { margin:0; min-width:0; }
+.flagship-recording video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+.flagship-recording figcaption { font-size:.89rem; color:var(--muted); margin-top:.65rem; }
+.flagship-recording figcaption strong { display:block; color:var(--ink); margin-bottom:.25rem; }
+.flagship-receipts { min-width:0; }
+.flagship-receipts details { border-bottom:1px solid var(--line); padding:.7rem 0; }
+.flagship-receipts summary { cursor:pointer; color:var(--ink); font-weight:600; min-height:1.6rem; }
+.flagship-receipts p { margin:.5rem 0; color:var(--muted); font-size:.9rem; }
+.flagship-receipts>a { display:inline-flex; margin-top:.8rem; }
+.flagship-table-wrap { max-width:100%; max-height:20rem; overflow:auto; }
+.flagship-table-wrap table { width:100%; border-collapse:collapse; text-align:left; font-size:.88rem; font-variant-numeric:tabular-nums; }
+.flagship-table-wrap td,.flagship-table-wrap th { padding:.5rem .55rem .5rem 0; border-bottom:1px solid var(--line); }
+.flagship-table-wrap thead { color:var(--accent); }
+.flagship-table-wrap :focus-visible,.flagship-role-nav a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:700px) {
+  .flagship-shelf-item,.flagship-evidence-grid { grid-template-columns:minmax(0,1fr); }
+  .flagship-shelf-item:nth-child(even) .flagship-diagram,.flagship-shelf-item:nth-child(even) .flagship-shelf-copy { grid-column:auto; grid-row:auto; }
+}
 /* Engineering work extends the existing paper/ink/violet visual system. */
 :root {
   --bg: #f5f2eb;

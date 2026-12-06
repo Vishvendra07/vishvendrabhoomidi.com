@@ -1,0 +1,50 @@
+---
+slug: "modelforge"
+title: "ModelForge"
+subtitle: "Measure the model you can actually serve."
+description: "A reproducible adaptation and inference experiment that compares held-out quality, weight size, and latency against a conventional baseline."
+draft: false
+role: "Independent engineering"
+status: "Released"
+category: "Model engineering"
+context: "Reproducible engineering project"
+period: "December 2026"
+order: 5
+collection: "flagship"
+technologies: ["PyTorch", "QLoRA", "MLflow", "llama.cpp", "BANKING77"]
+repository: "https://github.com/Vishvendra07/modelforge"
+evidence: "https://github.com/Vishvendra07/modelforge/blob/v0.1.2/CASE-STUDY.md"
+proof: "3,080 held-out cases · three model variants"
+---
+
+## Problem
+
+Adapting a model is only useful if it improves the task or improves deployment trade-offs. This experiment measures both.
+
+## Architecture
+
+BANKING77 data is pinned and split into training, validation, and held-out testing. PyTorch runs QLoRA adaptation with MLflow tracking, then llama.cpp serves the measured GGUF variants.
+
+## Engineering decisions
+
+Compare base F16, adapted F16, and adapted Q4 on the same 3,080 held-out examples. Measure streaming latency separately. Include TF-IDF trained on the same example budget so model adaptation has a conventional comparator.
+
+## Alternatives
+
+A larger generative model might improve quality but would change the hardware and experiment cost. A dedicated classifier is a credible choice for a fixed intent label space.
+
+## Failure modes
+
+An invalid label is counted as an error. Fixed data hashes and timings from repeated requests help distinguish inference behavior from changes to workload or model weights.
+
+## Evidence
+
+Adapted Q4 reduced weight size by about 60% versus adapted F16 and raised held-out exact match from 6.85% to 9.81%. The matched-data TF-IDF baseline scored 57.31% and had the best classification result among those matched-data comparisons.
+
+## Limitations
+
+The GPU, dataset, prompt, sample budget, and local serving configuration bound the result. Smaller weights did not improve p95 first-token latency in this comparison.
+
+## Source code
+
+[Read the setup instructions](https://github.com/Vishvendra07/modelforge/blob/v0.1.2/README.md), inspect the [release notes](https://github.com/Vishvendra07/modelforge/releases/tag/v0.1.2), or [download the source](https://github.com/Vishvendra07/modelforge/archive/refs/tags/v0.1.2.zip).

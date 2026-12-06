@@ -1,0 +1,50 @@
+---
+slug: "agentbench-studio"
+title: "AgentBench Studio"
+subtitle: "Measure the action, not just the answer."
+description: "An evaluation workbench for inspecting model behavior, verifying tool effects, and making release decisions from paired evidence."
+draft: false
+role: "Independent engineering"
+status: "Released"
+category: "Applied AI"
+context: "Reproducible engineering project"
+period: "December 2026"
+order: 1
+collection: "flagship"
+technologies: ["Python", "FastAPI", "React", "pgvector", "OpenTelemetry"]
+repository: "https://github.com/Vishvendra07/agentbench-studio"
+evidence: "https://github.com/Vishvendra07/agentbench-studio/blob/v0.2.1/docs/evidence/scifact-answer-grounding-proof.json"
+proof: "Four local models · 800 tool-task executions"
+---
+
+## Problem
+
+An agent can return plausible text while applying the wrong write. AgentBench evaluates the reported answer, authorized tool use, and post-run state separately.
+
+## Architecture
+
+FastAPI accepts versioned suites and schedules workers through Redis. PostgreSQL keeps task results, run provenance, and comparison inputs. React exposes individual traces, and OpenTelemetry connects inference and tool spans.
+
+## Engineering decisions
+
+Run comparisons pair identical task IDs and pin model and dataset artifacts. The simulator exposes a typed tool catalog and checks persisted effects. That makes a release gate reproducible even when an individual text answer is ambiguous.
+
+## Alternatives
+
+A text-only evaluator is cheaper to build. A state oracle costs more to author but allows the suite to detect duplicate writes, authorization denials, and false completion claims.
+
+## Failure modes
+
+The worker uses bounded ownership. Retrying a finished task does not create a second result. A policy denial is tracked separately from an unauthorized persistent effect.
+
+## Evidence
+
+The same 200 authored tasks were run against four open-weight models. The separate SciFact retrieval run used 300 queries and a 5,183-document corpus. In the 60-claim answer study the local model often selected the wrong stance even when retrieval surfaced gold evidence.
+
+## Limitations
+
+The agent tasks are synthetic. Commercial providers were contract-checked, with measured inference limited to local models. The SciFact sample is a development-set analysis and does not establish general model quality.
+
+## Source code
+
+[Read the setup instructions](https://github.com/Vishvendra07/agentbench-studio/blob/v0.2.1/README.md), inspect the [release notes](https://github.com/Vishvendra07/agentbench-studio/releases/tag/v0.2.1), or [download the source](https://github.com/Vishvendra07/agentbench-studio/archive/refs/tags/v0.2.1.zip).

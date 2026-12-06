@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 export const viewport:Viewport={width:'device-width',initialScale:1,colorScheme:'light dark',themeColor:[{media:'(prefers-color-scheme: light)',color:'#f5f2eb'},{media:'(prefers-color-scheme: dark)',color:'#111217'}]};
 const themeScript = `try{document.documentElement.dataset.motion=localStorage.getItem('motion')||'auto';const t=localStorage.getItem('theme');const m=window.matchMedia('(prefers-color-scheme: dark)');function apply(){document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(m.matches?'dark':'light')}apply();m.addEventListener('change',()=>{const c=localStorage.getItem('theme');if(c!=='dark'&&c!=='light')document.documentElement.dataset.theme=m.matches?'dark':'light'})}catch(e){}`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const articles = getArticles(); getProjects(); getNotes();
-  const entries = [...pages, ...articles.map(a => ({ href: `/writing/${a.slug}`, title:a.title, description:a.description, type:"Article" }))];
+  const articles = getArticles(); const flagships=getProjects().filter(project=>project.collection==="flagship"); getNotes();
+  const entries = [...pages, ...flagships.map(project=>({href: `/work/${project.slug}`, title:project.title, description:project.description, type:"Case study"})), ...articles.map(a => ({ href: `/writing/${a.slug}`, title:a.title, description:a.description, type:"Article" }))];
   const identity=identityGraph();
   return <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}><head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body><SignalSky/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(identity)}}/><Header entries={entries} /><main id="main" tabIndex={-1}>{children}</main><Footer socials={<SocialLinks compact/>}/><MotionChoreography/></body></html>;
 }

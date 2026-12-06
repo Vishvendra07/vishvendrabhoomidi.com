@@ -1,7 +1,6 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {getProjects} from '../../src/lib/content';
-import path from 'node:path';
 const demos=getProjects().filter(p=>p.collection==='engineering');
 test('recruiters can filter, search, recover and open a project',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
@@ -34,7 +33,7 @@ test('every demo has a complete static page, specific diagram and canonical URL'
   await expect(page.locator('.project-links').getByRole('link',{name:'View the repository'})).toHaveAttribute('href',p.repository!);
  }
 });
-test('the collection and case diagrams remain readable across themes and widths',async({page})=>{
+test('the collection and case diagrams remain readable across themes and widths',async({page},testInfo)=>{
  for(const theme of ['dark','light'] as const){
   await page.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});
   for(const width of [360,390,768,1440]){
@@ -43,9 +42,9 @@ test('the collection and case diagrams remain readable across themes and widths'
     await page.goto(route);await page.evaluate(()=>document.fonts.ready);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${route}, ${width}, ${theme}`).toBe(true);
     if(route==='/work'&&[390,1440].includes(width)){
-     await page.getByRole('link',{name:'Start with selected projects ↓'}).click();
-     await expect(page.locator('#selected')).toBeInViewport();
-     await page.screenshot({path:path.resolve(`../project-gallery/selected-${width}-${theme}.png`)});
+     await page.getByRole('link',{name:'Explore the five flagships'}).click();
+     await expect(page.locator('#flagships h2')).toBeInViewport();
+     await page.screenshot({path:testInfo.outputPath(`flagships-${width}-${theme}.png`)});
     }
    }
   }
@@ -59,7 +58,7 @@ test('work and a new case study have no serious accessibility violations',async(
  }
 });
 test('diagram motion respects pause and reduced motion',async({page})=>{
- await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/work');
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/work/event-relay');
  const diagram=page.locator('.art-event-relay');await diagram.scrollIntoViewIfNeeded();
  const pulse=diagram.locator('.engineering-travel');await expect(pulse).toHaveCSS('animation-play-state','running');
  await page.emulateMedia({reducedMotion:'reduce'});await expect(pulse).toHaveCSS('animation-name','none');
